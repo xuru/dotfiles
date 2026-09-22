@@ -21,6 +21,7 @@
 # Variable declarations
 ################################################################################
 
+PYVER="3.10.11"
 osname=$(uname)
 export COMMANDLINE_TOOLS="/Library/Developer/CommandLineTools"
 export OLD_DOTFILES_BACKUP=$HOME/old_dotfiles_backup
@@ -29,6 +30,8 @@ export DICTIONARY_DIR=$HOME/Library/Spelling
 export DOTFILES_REPO_URL="https://github.com/xuru/dotfiles.git"
 export DOTFILES_BRANCH="master"
 export DOTFILES_DIR=$HOME/.dotfiles
+
+PYENV_VERSION_DIR="$HOME/.pyenv/versions/$PYVER"
 
 ################################################################################
 # Make sure we're on a Mac before continuing
@@ -72,6 +75,18 @@ prt "Installing applications..."
 
 source "$DOTFILES_DIR"/install/homebrew.sh
 
+if [[ ! -d "${PYENV_VERSION_DIR}" ]]; then
+    pyenv install 3.10.11
+    pyenv global 3.10.11
+fi
+
+if [[ ! -d "${HOME}/.oh-my-zsh" ]]; then
+    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+fi
+if [[ ! -d "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k" ]]; then
+    git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
+fi
+
 prt "Done!"
 
 ################################################################################
@@ -97,8 +112,8 @@ prt "Done!"
 ################################################################################
 prt "Setting macOS preferences..."
 
-source "$DOTFILES_DIR"/install/macos-defaults.sh
-source "$DOTFILES_DIR"/install/macos-dock.sh
+#source "$DOTFILES_DIR"/install/macos-defaults.sh
+#source "$DOTFILES_DIR"/install/macos-dock.sh
 
 prt "Done!"
 
