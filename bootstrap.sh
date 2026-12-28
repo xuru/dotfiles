@@ -1,128 +1,88 @@
 #!/usr/bin/env bash
-
-################################################################################
-# bootstrap
-#   (adapted from https://github.com/joshukraine/mac-bootstrap/blob/master/bootstrap)
 #
-# This script is intended to set up a new Mac computer with my dotfiles and
-# other development preferences.
-#               Prerequisites
-# Make sure your software is up to date:
-#     sudo softwareupdate -i -a --restart
+# Set up a new Mac. Safe to run again: each step skips what's already there.
 #
-# Install Apple's command line tools:
-#     xcode-select --install
+#   ./bootstrap.sh           install apps and tools, and link the dotfiles
+#   ./bootstrap.sh --macos   also apply the macOS preferences
 #
-# Reboot, check for additional updates, then reinstall and reboot as needed.
-################################################################################
+# Before you run it, see "Before you start" in README.md.
 
+set -euo pipefail
 
-################################################################################
-# Variable declarations
-################################################################################
+PYTHON_VERSION="3.11.10"
+NODE_VERSION="22.18.0"
+TERRAFORM_VERSION="1.14.9"
+PIPX_TOOLS=(virtualenvwrapper poetry pre-commit ruff)
 
-PYVER="3.10.11"
-osname=$(uname)
-export COMMANDLINE_TOOLS="/Library/Developer/CommandLineTools"
-export OLD_DOTFILES_BACKUP=$HOME/old_dotfiles_backup
-export DICTIONARY_DIR=$HOME/Library/Spelling
+DOTFILES_REPO_URL="https://github.com/xuru/dotfiles.git"
+DOTFILES_DIR="$HOME/.dotfiles"
+OMZ_DIR="$HOME/.oh-my-zsh"
+P10K_DIR="$OMZ_DIR/custom/themes/powerlevel10k"
+MACKUP_DIR="$HOME/Dropbox/Mackup"
 
-export DOTFILES_REPO_URL="https://github.com/xuru/dotfiles.git"
-export DOTFILES_BRANCH="master"
-export DOTFILES_DIR=$HOME/.dotfiles
-
-PYENV_VERSION_DIR="$HOME/.pyenv/versions/$PYVER"
-
-################################################################################
-# Make sure we're on a Mac before continuing
-################################################################################
-
-if [[ "$osname" != "Darwin" ]]; then
-    echo "Oops, it looks like you're using a non-UNIX system. This script
-only supports Mac. Exiting..."
+if [[ "$(uname)" != "Darwin" ]]; then
+    echo "This script only supports macOS." >&2
     exit 1
 fi
 
-################################################################################
-# Authenticate
-################################################################################
-sudo -v
-
-# Keep-alive: update existing `sudo` time stamp until bootstrap has finished
-while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
-
-################################################################################
-# Clone dotfiles
-################################################################################
-
-if [[ ! -d "${DOTFILES_DIR}" ]]; then
-    git clone "$DOTFILES_REPO_URL" -b "$DOTFILES_BRANCH" "$DOTFILES_DIR"
-fi
-
-source "${DOTFILES_DIR}"/functions.sh
-
-################################################################################
-# Check for presence of command line tools if macOS
-################################################################################
-if [[ ! -d "$COMMANDLINE_TOOLS" ]]; then
+if ! xcode-select -p >/dev/null 2>&1; then
     xcode-select --install
+    echo "Finish installing the command line tools, then run this script again."
+    exit 1
 fi
 
-################################################################################
-# Install apps with homebrew
-################################################################################
-prt "Installing applications..."
-
-source "$DOTFILES_DIR"/install/homebrew.sh
-
-if [[ ! -d "${PYENV_VERSION_DIR}" ]]; then
-    pyenv install 3.10.11
-    pyenv global 3.10.11
+if [[ ! -d "$DOTFILES_DIR" ]]; then
+    git clone "$DOTFILES_REPO_URL" "$DOTFILES_DIR"
 fi
 
-if [[ ! -d "${HOME}/.oh-my-zsh" ]]; then
-    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+source "$DOTFILES_DIR/functions.sh"
+
+prt "Installing Homebrew packages and apps..."
+source "$DOTFILES_DIR/install/homebrew.sh"
+
+prt "Installing Python, Node and Terraform..."
+pyenv install --skip-existing "$PYTHON_VERSION"
+pyenv global "$PYTHON_VERSION"
+volta install "node@$NODE_VERSION"
+tfenv install "$TERRAFORM_VERSION"
+tfenv use "$TERRAFORM_VERSION"
+for tool in "${PIPX_TOOLS[@]}"; do
+    [[ -d "$HOME/.local/pipx/venvs/$tool" ]] || pipx install "$tool"
+done
+
+prt "Setting up zsh..."
+if [[ ! -d "$OMZ_DIR" ]]; then
+    # Unattended, or the installer opens a new shell and this script stops here.
+    RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 fi
-if [[ ! -d "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k" ]]; then
-    git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
+if [[ ! -d "$P10K_DIR" ]]; then
+    git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "$P10K_DIR"
+fi
+if [[ ! -f "$HOME/.iterm2_shell_integration.zsh" ]]; then
+    curl -fsSL https://iterm2.com/shell_integration/zsh -o "$HOME/.iterm2_shell_integration.zsh"
 fi
 
-prt "Done!"
+if [[ -L "$HOME/.zshrc" ]]; then
+    # Linking again would replace newer local files with old Dropbox copies.
+    prt "Dotfiles are already linked."
+elif [[ -d "$MACKUP_DIR" ]]; then
+    prt "Linking dotfiles from Dropbox..."
+    # "link", not "restore": restore makes copies, which stop syncing.
+    mackup link
 
-################################################################################
-# Setup dotfiles
-################################################################################
-prt "restoring settings"
+    prt "Installing vim plugins..."
+    vim +PlugInstall +qall
+else
+    prt_warn "Skipped the dotfiles and vim plugins: $MACKUP_DIR isn't there."
+    prt_warn "Sign in to Dropbox, let it sync, then run this script again."
+fi
 
-cd "$HOME" && mackup restore
+if [[ "${1:-}" == "--macos" ]]; then
+    prt "Setting macOS preferences..."
+    bash "$DOTFILES_DIR/install/macos-defaults.sh"
+fi
 
-prt "Done!"
-
-################################################################################
-# Install Vundle & Vim plugins (https://github.com/VundleVim/Vundle.vim.git)
-################################################################################
-prt "Installing Vundle and vim plugins..."
-
-vim +PlugInstall +qall
-
-prt "Done!"
-
-################################################################################
-# Set macOS preferences
-################################################################################
-prt "Setting macOS preferences..."
-
-#source "$DOTFILES_DIR"/install/macos-defaults.sh
-#source "$DOTFILES_DIR"/install/macos-dock.sh
-
-prt "Done!"
-
-echo
-echo "**********************************************************************"
-echo "**********************************************************************"
-echo "****                                                              ****"
-echo "**** Mac Bootstrap script complete! Please restart your computer. ****"
-echo "****                                                              ****"
-echo "**********************************************************************"
-echo "**********************************************************************"
-echo
+prt "Done. Restart your Mac to finish."
+if [[ ! -f "$HOME/.zsh_local" ]]; then
+    prt_warn "Create ~/.zsh_local (mode 600) for tokens. It isn't synced."
+fi

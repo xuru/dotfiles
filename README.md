@@ -1,32 +1,35 @@
 # Xuru's dotfiles
 
-## Using Git and the bootstrap script
+Sets up a new Mac: Homebrew packages and apps, Python, Node, Terraform, zsh, vim and macOS preferences. The config files themselves (`.zshrc`, `.vimrc` and so on) live in Dropbox, and [Mackup](https://github.com/lra/mackup) links them into the home folder.
 
-You can clone the repository wherever you want. (I like to keep it in `~/.dotfiles`.) The bootstrap.sh script will pull in the latest version and copy the files to your home folder.
+## Before you start
 
-```bash
-cd ~ && git clone https://github.com/xuru/dotfiles.git .dotfiles && cd .dotfiles && source bootstrap.sh
-```
+1. Update macOS: `sudo softwareupdate -i -a --restart`
+2. Install Apple's command line tools: `xcode-select --install`
+3. Install Dropbox, sign in and let the `Mackup` folder sync.
 
-To update, `cd` into your local `dotfiles` repository and then:
-
-```bash
-source bootstrap.sh
-```
-
-Alternatively, to update while avoiding the confirmation prompt:
+## Run it
 
 ```bash
-set -- -f; source bootstrap.sh
+git clone https://github.com/xuru/dotfiles.git ~/.dotfiles
+~/.dotfiles/bootstrap.sh
 ```
 
-## Git-free install
+Add `--macos` to apply the macOS preferences too. The script is safe to run again.
 
-To install these dotfiles without Git:
+## Files
+
+| File | What it does |
+| --- | --- |
+| `bootstrap.sh` | Runs everything. Tool versions are at the top. |
+| `Brewfile` | Homebrew packages and apps |
+| `install/homebrew.sh` | Installs Homebrew and the Brewfile |
+| `install/macos-defaults.sh` | macOS preferences |
+| `install/macos-dock.sh` | Dock layout. `bootstrap.sh` doesn't run it, and it needs `dockutil`. |
+| `functions.sh` | Colored output |
+
+To update the Brewfile after installing or removing something:
 
 ```bash
-cd; curl -#L https://github.com/xuru/dotfiles/tarball/master | tar -xzv --strip-components 1 --exclude={README.md,bootstrap.sh,osx}
+brew bundle dump --force --tap --formula --cask --file ~/.dotfiles/Brewfile
 ```
-
-To update later on, just run that command again.
-

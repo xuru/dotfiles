@@ -1,24 +1,4 @@
 .DS_Store
-Thumbs.db
-.gitconfig
-.DS_Store
-.svn
+.idea
 *~
 .*.swp
-.vim/bundle
-.vim/spell
-.vim/vimswap
-.vim/vimundo
-.vim/vimviews
-.vim/view
-.ptpython/history
-plug.vim
-.config/configstore
-.config/.mono
-.vim/autoload
-.vim/temp/undodir
-.config/direnv
-
-# PyCharm
-.idea
-.tags
