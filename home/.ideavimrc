@@ -1,0 +1,90 @@
+" FROM: https://github.com/JetBrains/ideavim/discussions/303
+"   https://github.com/sakanjo/dotfiles/blob/master/.ideavimrc  (some)
+
+let mapleader = ","
+
+" Leave keys typed outside an editor, such as in the terminal, to the IDE
+set noideaoutsideeditor
+
+set ignorecase
+set smartcase
+set visualbell
+set gdefault
+set incsearch
+set scrolloff=6
+set sidescrolloff=6
+set scrolljump=6
+set timeoutlen=5000
+set history=100000
+set hlsearch
+
+" https://stackoverflow.com/questions/27898407/intellij-idea-with-ideavim-cannot-copy-text-from-another-source
+set clipboard^=ideaput
+
+
+""" Idea specific settings ------------------
+"set ideajoin
+"set ideastatusicon=gray
+"set idearefactormode=keep
+
+nmap <Leader>so :source ~/.ideavimrc<CR>
+
+sethandler <C-;> a:ide
+sethandler <C-[> a:ide
+sethandler <C-]> a:ide
+sethandler <C-A> a:vim  " increase number
+sethandler <C-B> a:ide
+sethandler <C-C> a:ide
+sethandler <C-D> a:ide
+sethandler <C-E> a:ide
+sethandler <C-F> a:ide
+sethandler <C-G> a:ide
+sethandler <C-H> a:ide
+sethandler <C-I> a:ide
+sethandler <C-J> a:ide
+sethandler <C-K> a:ide
+sethandler <C-L> a:ide
+sethandler <C-M> a:ide
+sethandler <C-N> a:ide
+sethandler <C-O> a:ide
+sethandler <C-P> a:ide
+sethandler <C-R> a:ide
+sethandler <C-S-;> a:ide
+sethandler <C-S> a:ide
+sethandler <C-T> a:ide
+sethandler <C-U> a:ide
+sethandler <C-V> a:vim  " visual mode (block)
+sethandler <C-W> a:ide
+sethandler <C-X> a:vim  " decrease number
+sethandler <C-Y> a:ide
+sethandler <C-Z> a:ide  " undo
+
+" map <leader>d :action EditorDuplicate<CR>
+" map <leader>q :action GuiDesigner.QuickJavadoc<CR>
+
+nmap <leader>a <Action>($SelectAll)
+nmap <leader>d <Action>(GotoDeclaration)
+nmap <leader>c <Action>($Copy)
+nmap <leader>cc <Action>(CommentByLineComment)
+nmap <leader>e <Action>(RecentFiles)
+nmap <leader><S-E> <Action>(RecentlyEditedFiles)
+nmap <leader>f <Action>(Find)
+nmap <leader>g <Action>(GotoLine)
+nmap <leader>h <Action>(TypeHierarchy)
+nmap <leader>i <Action>(ImplementMethods)
+nmap <leader>m <Action>(DashLauncherAction)
+nmap <leader>n <Action>(FileChooser.NewFolder)
+nmap <leader>o <Action>(MethodHierarchy.OverrideMethodAction)
+nmap <leader>p <Action>(ParameterInfo)
+nmap <leader>r <Action>(RenameElement)
+nmap <leader>s <Action>(SaveAll)
+nmap <leader>t <Action>(Vcs.UpdateProject)
+nmap <leader>u <Action>(GotoSuperMethod)
+nmap <leader>v <Action>($Paste)
+nmap <leader>w <Action>(EditorSelectWord)
+nmap <leader>x <Action>($Cut)
+nmap <leader>y <Action>(EditorDeleteLine)
+nmap <leader>[ <Action>(EditorCodeBlockStart)
+nmap <leader>] <Action>(EditorCodeBlockEnd)
+
+source ~/.vimrc.local

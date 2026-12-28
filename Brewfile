@@ -66,8 +66,6 @@ brew "pango"
 brew "librsvg"
 # XML security library
 brew "libxmlsec1"
-# Keep your Mac's application settings in sync
-brew "mackup"
 # Text-to-HTML conversion tool
 brew "markdown"
 # CLI utility that generates PDF from Markdown

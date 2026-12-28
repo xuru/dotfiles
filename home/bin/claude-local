@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+
+export CLAUDE_CODE_ENABLE_TELEMETRY=0
+export CLAUDE_CODE_ATTRIBUTION_HEADER=0
+export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1
+
+
+# Change from /v1 to the root endpoint address
+export ANTHROPIC_BASE_URL="http://10.0.0.180:8888"
+# Set LOCAL_LLM_API_KEY in ~/.zsh_local. This repo is public.
+export ANTHROPIC_API_KEY="${LOCAL_LLM_API_KEY:?Set it in ~/.zsh_local}"
+
+# Remap to your exact loaded GGUF model identifier
+export ANTHROPIC_DEFAULT_OPUS_MODEL="aclava/Qwen3.8-27B-Q3_K_M-GGUF"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="barozp/Qwen3.6-28B-REAP20-A3B-GGUF"
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF"
+
+~/.local/bin/claude --exclude-dynamic-system-prompt-sections
