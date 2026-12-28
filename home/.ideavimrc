@@ -20,6 +20,8 @@ set hlsearch
 
 " https://stackoverflow.com/questions/27898407/intellij-idea-with-ideavim-cannot-copy-text-from-another-source
 set clipboard^=ideaput
+" Yank, delete and put use the system clipboard
+set clipboard+=unnamedplus
 
 
 """ Idea specific settings ------------------

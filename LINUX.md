@@ -90,6 +90,35 @@ Don't run `brew bundle dump` here. It would overwrite the hand-written file.
 
 If something needs system access and isn't in Homebrew or Flathub, see [Bazzite's software guide](https://docs.bazzite.gg/Installing_and_Managing_Software/software-intro/).
 
+## Fix copy and paste
+
+These fixes are untested on Bazzite. First, find out which problem you have: in PyCharm, use **Edit > Copy** and **Edit > Paste** instead of the keyboard.
+
+### The menu works, but the keyboard doesn't
+
+Vim mode is probably taking over Ctrl+C and Ctrl+V. In PyCharm, go to **Settings > Editor > Vim** and set both shortcuts to **IDE**.
+
+`y` and `p` use the system clipboard, because `.ideavimrc` sets `unnamedplus`. Deleting with `d` or `x` replaces what's on the clipboard too.
+
+Obsidian also has Vim mode turned on, so it can have the same problem. To check, turn off **Vim key bindings** in its editor settings.
+
+### The menu doesn't work either
+
+PyCharm's native Wayland mode may be the cause. Switch it to X11:
+
+1. Open **Help > Edit Custom VM Options**.
+2. Add this on its own line, then restart PyCharm:
+
+   ```text
+   -Dawt.toolkit.name=x11
+   ```
+
+If that line is already there, try `WLToolkit` instead of `x11`. In X11 mode, text can look blurry with fractional display scaling. See [the JetBrains bug report](https://youtrack.jetbrains.com/issue/JBR-9149) for the current status.
+
+### Other apps
+
+Copying between Wayland and X11 apps can stop working. Copy again in the X11 app to bring it back for now. If `xlsclients` is installed, run it to list the apps that use X11. Running the failing app in native Wayland mode often helps.
+
 ## How it differs from the Mac
 
 - **No work tools.** AWS, Terraform and PostgreSQL tools are left out. Add them to `Brewfile.linux` if you need them.
