@@ -17,4 +17,4 @@ export ANTHROPIC_DEFAULT_OPUS_MODEL="aclava/Qwen3.8-27B-Q3_K_M-GGUF"
 export ANTHROPIC_DEFAULT_SONNET_MODEL="barozp/Qwen3.6-28B-REAP20-A3B-GGUF"
 export ANTHROPIC_DEFAULT_HAIKU_MODEL="Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF"
 
-~/.local/bin/claude --exclude-dynamic-system-prompt-sections
+claude --exclude-dynamic-system-prompt-sections
