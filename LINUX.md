@@ -25,7 +25,7 @@ It installs:
 | Node | Volta |
 | Oh My Zsh, Powerlevel10k, vim plugins | Downloaded directly |
 
-It then links the config files from `home/`. Files already in the way are moved to `~/.dotfiles_backup`.
+It then links the config files from `home/` and `home-linux/`. Files already in the way are moved to `~/.dotfiles_backup`.
 
 The setup doesn't use `rpm-ostree` or change the base system. A message that private files were skipped is normal, because those come from Dropbox.
 
@@ -96,7 +96,9 @@ These fixes are untested on Bazzite. First, find out which problem you have: in 
 
 ### The menu works, but the keyboard doesn't
 
-Vim mode is probably taking over Ctrl+C and Ctrl+V. In PyCharm, go to **Settings > Editor > Vim** and set both shortcuts to **IDE**.
+Vim mode is taking over the shortcut. A sign of this is that pressing Ctrl+V twice inserts **SYN**. The dotfiles give Ctrl+C and Ctrl+V to PyCharm, so check that `~/.ideavimrc.local` is linked, then restart PyCharm.
+
+To change another shortcut, edit its `sethandler` line in `home/.ideavimrc` or `home-linux/.ideavimrc.local`. PyCharm locks any shortcut that these files set.
 
 `y` and `p` use the system clipboard, because `.ideavimrc` sets `unnamedplus`. Deleting with `d` or `x` replaces what's on the clipboard too.
 

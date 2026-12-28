@@ -1,0 +1,4 @@
+" IdeaVim settings for Mac only. The shared ~/.ideavimrc loads this file.
+
+" Cmd+V pastes, so Ctrl+V can start a block selection.
+sethandler <C-V> a:vim

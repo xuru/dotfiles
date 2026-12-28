@@ -55,7 +55,6 @@ sethandler <C-S-;> a:ide
 sethandler <C-S> a:ide
 sethandler <C-T> a:ide
 sethandler <C-U> a:ide
-sethandler <C-V> a:vim  " visual mode (block)
 sethandler <C-W> a:ide
 sethandler <C-X> a:vim  " decrease number
 sethandler <C-Y> a:ide
@@ -88,5 +87,8 @@ nmap <leader>x <Action>($Cut)
 nmap <leader>y <Action>(EditorDeleteLine)
 nmap <leader>[ <Action>(EditorCodeBlockStart)
 nmap <leader>] <Action>(EditorCodeBlockEnd)
+
+" Mac or Linux settings, including Ctrl+V. From home-mac or home-linux in ~/.dotfiles.
+source ~/.ideavimrc.local
 
 source ~/.vimrc.local

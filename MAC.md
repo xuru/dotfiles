@@ -49,7 +49,7 @@ It installs:
 | `virtualenvwrapper`, `poetry`, `pre-commit`, `ruff` | `pipx` |
 | Oh My Zsh, Powerlevel10k, iTerm shell integration, vim plugins | Downloaded directly |
 
-It then links the config files from `home/` and `~/Dropbox/dotfiles-private`. Files already in the way are moved to `~/.dotfiles_backup`.
+It then links the config files from `home/`, `home-mac/` and `~/Dropbox/dotfiles-private`. Files already in the way are moved to `~/.dotfiles_backup`.
 
 ## 3. Finish
 

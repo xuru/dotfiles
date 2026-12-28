@@ -1,0 +1,4 @@
+" IdeaVim settings for Linux only. The shared ~/.ideavimrc loads this file.
+
+" Ctrl+V pastes. It no longer starts a block selection.
+sethandler <C-V> a:ide

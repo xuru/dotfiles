@@ -29,6 +29,7 @@ Each config file has one real copy. The file in the home folder is a link to it,
 | Place | What goes there | Which machines |
 | --- | --- | --- |
 | `~/.dotfiles/home` | Shared settings with nothing private: zsh, vim, tmux and so on | All, through GitHub |
+| `~/.dotfiles/home-mac` and `home-linux` | Settings for one system only, such as `.ideavimrc.local` | That system, through GitHub |
 | `~/Dropbox/dotfiles-private` | Private files: `.gitconfig`, `.ssh/config`, GPG settings, the rest of `~/bin` | Macs, through Dropbox |
 | `~/.zsh_local` | Tokens and keys | Only the machine it's on |
 
@@ -59,7 +60,9 @@ If a setting should differ between systems, check `$OS` in the zsh files. It's `
 1. Move the file to the same path under `~/.dotfiles/home`. If it's private, use `~/Dropbox/dotfiles-private` instead. For example, `~/.config/foo/config` becomes `~/.dotfiles/home/.config/foo/config`.
 2. Run `~/.dotfiles/install/link.sh`.
 
-Keep a file in only one of the two places. If it's in both, `link.sh` stops and names the file.
+For a file that only one system needs, use `home-mac` or `home-linux` instead of `home`.
+
+Keep a file in only one place. If a machine would get it from two, `link.sh` stops and names the file.
 
 ### Stop sharing a config file
 
@@ -113,7 +116,7 @@ export LOCAL_LLM_API_KEY="..."
 
 ## PyCharm
 
-PyCharm syncs its own settings through your JetBrains account, so they aren't in this repo. The exception is `.ideavimrc`, which is in `home/`.
+PyCharm syncs its own settings through your JetBrains account, so they aren't in this repo. The exceptions are `.ideavimrc` in `home/`, and `.ideavimrc.local` in `home-mac/` and `home-linux/`.
 
 1. Install PyCharm with [JetBrains Toolbox](https://www.jetbrains.com/toolbox-app/) and sign in.
 2. Turn on **Backup and Sync** in the settings, and choose to get the settings from your account.
@@ -165,7 +168,7 @@ The next `link.sh` run links it again. To prevent that, take the file out of `ho
 
 **A setting changed on this machine but Git shows nothing.** An app may have replaced the link with an ordinary file. Check with `ls -l ~/.example`. To keep the change, copy the file over the one in `home/`, then run `link.sh`.
 
-**`link.sh` says a file is in both places.** Compare the two copies, delete the one you don't want, and run it again.
+**`link.sh` says a file is in more than one place.** Compare the copies, keep one, and run it again.
 
 **Some Homebrew packages failed.** `bootstrap.sh` warns you and carries on. Fix the problem shown, then run it again.
 
@@ -184,6 +187,7 @@ git -C ~/.dotfiles log -p -3 -- home
 | --- | --- |
 | `bootstrap.sh` | Sets up a machine. Detects the system. Safe to run again. |
 | `home/` | Config files shared by both systems |
+| `home-mac/`, `home-linux/` | Config files for one system only |
 | `Brewfile` | Packages and apps for a Mac |
 | `Brewfile.linux` | Packages for Linux |
 | `obsidian/` | Settings that `obsidian.sh` copies into a vault |
